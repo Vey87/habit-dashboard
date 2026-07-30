@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Where did my month go — habit dashboard</title>
+  <meta name="description" content="Log daily habits, watch the month fill in, and see streaks and trends over time. No signup; your data stays in this browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <h1>Where did my<br>month go?</h1>
+    <p class="lede">Log a few daily habits. Watch the month fill in, cell by cell — and see the streaks and trends you'd otherwise never notice.</p>
+    <p class="fineprint">
+      No signup. Your habits live in this browser only and clear after inactivity.
+      Built by <a href="https://tonyvt.com" rel="author">Tony Greenwood</a> · <a href="https://github.com/Vey87/habit-dashboard">source on GitHub</a>
+    </p>
+  </header>
+
+  <main>
+    <section class="overview" id="overview" hidden>
+      <div class="ov-tile">
+        <span class="ov-label">Tracking</span>
+        <span class="ov-value" id="ov-habits">0</span>
+        <span class="ov-unit">habits</span>
+      </div>
+      <div class="ov-tile">
+        <span class="ov-label">Best streak going</span>
+        <span class="ov-value" id="ov-streak">0</span>
+        <span class="ov-unit">days</span>
+      </div>
+      <div class="ov-tile">
+        <span class="ov-label">Days hit this month</span>
+        <span class="ov-value" id="ov-rate">0%</span>
+        <span class="ov-unit">of goals</span>
+      </div>
+    </section>
+
+    <section id="habits"></section>
+
+    <div id="empty-state" hidden>
+      <p>Nothing tracked yet. Add your first habit below — sleep, exercise, screen time, water, anything you can put a number or a checkmark on.</p>
+      <p class="empty-demo">Just looking around? <button type="button" id="demo-btn" class="linkish">Load example data</button> to see a filled-in month.</p>
+    </div>
+
+    <!-- Add / edit habit -->
+    <section class="composer">
+      <h2 id="composer-title">Add a habit</h2>
+      <form id="habit-form" autocomplete="off">
+        <input type="hidden" name="id">
+        <div class="row">
+          <label class="grow">
+            <span>Name</span>
+            <input name="name" maxlength="60" required placeholder="e.g. Sleep, Exercise, Screen time">
+          </label>
+          <label>
+            <span>Type</span>
+            <select name="kind" id="kind">
+              <option value="bool">Yes / no</option>
+              <option value="number">A number</option>
+            </select>
+          </label>
+        </div>
+        <div class="row number-only" id="number-fields" hidden>
+          <label>
+            <span>Goal</span>
+            <input name="goal" inputmode="decimal" value="1" style="width:6rem">
+          </label>
+          <label>
+            <span>Unit</span>
+            <input name="unit" maxlength="16" placeholder="hrs, min, oz…" style="width:8rem">
+          </label>
+          <label class="grow">
+            <span>Aim to stay</span>
+            <select name="direction">
+              <option value="at_least">at least the goal (more is better)</option>
+              <option value="at_most">at most the goal (less is better)</option>
+            </select>
+          </label>
+        </div>
+        <div class="row actions-row">
+          <button type="submit" class="primary" id="submit-btn">Add habit</button>
+          <button type="button" id="cancel-edit" hidden>Cancel</button>
+          <span id="form-msg" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="tooltip" hidden></div>
+  <template id="habit-card">
+    <article class="card">
+      <div class="card-head">
+        <div class="title-wrap">
+          <span class="swatch"></span>
+          <h3 class="habit-name"></h3>
+          <span class="habit-goal"></span>
+        </div>
+        <div class="card-tools">
+          <button class="icon edit" title="Edit habit">✎</button>
+          <button class="icon delete" title="Delete habit">🗑</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="metrics">
+          <div class="metric big">
+            <span class="metric-value streak-current">0</span>
+            <span class="metric-label">day streak</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value streak-best">0</span>
+            <span class="metric-label">best</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value completion">0%</span>
+            <span class="metric-label">hit rate · 30d</span>
+          </div>
+          <div class="metric average-metric">
+            <span class="metric-value average">—</span>
+            <span class="metric-label average-label">avg</span>
+          </div>
+        </div>
+        <div class="grid-wrap">
+          <div class="weekday-row" aria-hidden="true"></div>
+          <div class="month-grid" role="group" aria-label="Daily log grid"></div>
+        </div>
+        <div class="trend" hidden></div>
+      </div>
+    </article>
+  </template>
+
+  <script src="/app.js"></script>
+</body>
+</html>
